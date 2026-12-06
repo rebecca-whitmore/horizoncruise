@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
-import Link from "next/link";
 import { Forminit } from "forminit";
 import styles from "@/app/landing.module.css";
 
@@ -93,7 +92,7 @@ export function WaitlistForm() {
           Inspiring cruise ideas, selected offers and Horizon Cruise news, sent by email.
         </p>
         <p className={styles.consentFine}>
-          Unsubscribe at any time. Read our <Link href="/privacy">privacy notice</Link>.
+          Unsubscribe at any time.
         </p>
       </div>
       <p

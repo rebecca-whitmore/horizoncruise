@@ -35,7 +35,7 @@ export function LandingHeroMedia({ fallbackSrc, videoUrl }: LandingHeroMediaProp
   }
 
   return (
-    <div className={styles.media} aria-hidden="true">
+    <div className={styles.media}>
       {/* A still image remains underneath the optional video as its loading fallback. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={styles.fallbackImage} src={fallbackSrc} alt="" />
@@ -46,6 +46,7 @@ export function LandingHeroMedia({ fallbackSrc, videoUrl }: LandingHeroMediaProp
             ref={videoRef}
             className={`${styles.video} ${videoReady ? styles.videoReady : ""}`}
             autoPlay
+            aria-hidden="true"
             muted
             loop
             playsInline
@@ -53,7 +54,7 @@ export function LandingHeroMedia({ fallbackSrc, videoUrl }: LandingHeroMediaProp
             poster={fallbackSrc}
             onCanPlay={() => setVideoReady(true)}
           >
-            <source src={videoUrl} />
+            <source src={videoUrl} type="video/mp4" />
           </video>
           {videoReady ? (
             <button

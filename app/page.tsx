@@ -14,11 +14,9 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const heroVideoUrl = process.env.NEXT_PUBLIC_LANDING_HERO_VIDEO_URL?.trim();
-
   return (
     <main className={styles.page}>
-      <LandingHeroMedia fallbackSrc={heroFallback.src} videoUrl={heroVideoUrl} />
+      <LandingHeroMedia fallbackSrc={heroFallback.src} videoUrl="/videos/ship-wake.mp4" />
       <div className={styles.shade} aria-hidden="true" />
       <div className={styles.texture} aria-hidden="true" />
 

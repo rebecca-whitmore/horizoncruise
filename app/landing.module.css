@@ -165,20 +165,32 @@
   min-height: 58px;
   padding: 0 1.45rem;
   border: 0;
-  color: #14201e;
-  background: #c6a663;
+  color: #291a18;
+  background: #ff7468;
   font: 700 .69rem/1 Arial, sans-serif;
   letter-spacing: .1em;
   text-transform: uppercase;
   cursor: pointer;
 }
 
-.inputRow button:hover { background: #d5b875; }
+.inputRow button:hover { background: #ff8b81; }
+.inputRow button:active { background: #f26459; }
 .inputRow button:disabled { cursor: wait; opacity: .75; }
 
 .consent {
-  max-width: 610px;
-  margin: .7rem 0 0;
+  max-width: 650px;
+  margin-top: .85rem;
+}
+
+.consent p { margin: 0; }
+
+.consentLead {
+  color: rgba(255,255,255,.9);
+  font: 500 .84rem/1.45 Georgia, serif;
+}
+
+.consentFine {
+  margin-top: .3rem !important;
   color: rgba(255,255,255,.65);
   font-size: .68rem;
   line-height: 1.5;
@@ -216,24 +228,24 @@
   align-self: end;
   display: grid;
   gap: 0;
-  max-width: 355px;
+  max-width: 400px;
   padding-bottom: .25rem;
 }
 
 .reasons p {
   display: grid;
-  grid-template-columns: 2rem 1fr;
-  gap: .85rem;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 1rem;
   align-items: center;
   margin: 0;
-  padding: 1rem 0;
-  border-bottom: 1px solid rgba(255,255,255,.22);
-  color: rgba(255,255,255,.83);
-  font: .84rem/1.4 Georgia, serif;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.32);
+  color: rgba(255,255,255,.94);
+  font: 1.03rem/1.35 Georgia, serif;
 }
 
-.reasons p:first-child { border-top: 1px solid rgba(255,255,255,.22); }
-.reasons span { color: #e2c68d; font: 700 .61rem/1 Arial, sans-serif; letter-spacing: .1em; }
+.reasons p:first-child { border-top: 1px solid rgba(255,255,255,.32); }
+.reasons span { color: #f1d69e; font: 700 .7rem/1 Arial, sans-serif; letter-spacing: .1em; }
 
 .footer {
   display: flex;
@@ -261,17 +273,19 @@
   right: clamp(1rem, 3vw, 2.5rem);
   bottom: clamp(1rem, 3vw, 2rem);
   min-height: 44px;
-  padding: .7rem .9rem;
-  border: 1px solid rgba(255,255,255,.5);
-  color: #fff;
-  background: rgba(5, 20, 23, .72);
+  padding: .75rem 1rem;
+  border: 1px solid rgba(255,255,255,.95);
+  color: #123f45;
+  background: rgba(250, 251, 249, .92);
+  box-shadow: 0 8px 28px rgba(0,0,0,.18);
   font: 700 .65rem/1 Arial, sans-serif;
   letter-spacing: .08em;
   text-transform: uppercase;
   cursor: pointer;
 }
 
-.motionControl:hover { background: rgba(5, 20, 23, .92); }
+.motionControl:hover { background: #fff; }
+.motionControl:active { background: #e8ece9; }
 
 .motionControl:focus-visible,
 .brand:focus-visible,

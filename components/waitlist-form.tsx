@@ -88,10 +88,14 @@ export function WaitlistForm() {
         <input id="waitlist-website" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <p className={styles.consent} id="waitlist-consent">
-        Inspiring cruise ideas, selected offers and Horizon Cruise news, sent by email.
-        Unsubscribe at any time. Read our <Link href="/privacy">privacy notice</Link>.
-      </p>
+      <div className={styles.consent} id="waitlist-consent">
+        <p className={styles.consentLead}>
+          Inspiring cruise ideas, selected offers and Horizon Cruise news, sent by email.
+        </p>
+        <p className={styles.consentFine}>
+          Unsubscribe at any time. Read our <Link href="/privacy">privacy notice</Link>.
+        </p>
+      </div>
       <p
         className={`${styles.formStatus} ${state === "error" ? styles.formError : ""}`}
         id="waitlist-status"

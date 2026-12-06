@@ -36,7 +36,7 @@ export default function Home() {
           <h1>Ready to chase the horizon?</h1>
           <p className={styles.introduction}>
             Be first to discover inspiring cruise ideas, standout sailings and
-            selected offers worth knowing about—carefully chosen by Horizon Cruise.
+            selected offers worth knowing about. Carefully selected by Horizon Cruise.
           </p>
           <WaitlistForm />
         </div>

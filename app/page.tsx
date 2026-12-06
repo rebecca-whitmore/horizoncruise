@@ -5,6 +5,7 @@ import heroFallback from "@/lib/images/alaska-cruise-ship.webp";
 import icon from "@/app/icon.png";
 import { LandingHeroMedia } from "@/components/landing-hero-media";
 import { WaitlistForm } from "@/components/waitlist-form";
+import { CookieSettingsButton } from "@/components/meta-pixel-consent";
 import styles from "./landing.module.css";
 
 export const metadata: Metadata = {
@@ -52,6 +53,7 @@ export default function Home() {
         <p>© {new Date().getFullYear()} Horizon Cruise</p>
         <div className={styles.footerLinks}>
           <Link href="/privacy">Privacy notice</Link>
+          <CookieSettingsButton />
           <p>Explore the world by land and sea.</p>
         </div>
       </footer>

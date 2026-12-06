@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MetaPixelConsent } from "@/components/meta-pixel-consent";
 import { isPublicSiteIndexable, publicSiteUrl } from "@/lib/wordpress";
 import "./globals.css";
 
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-GB">
       <body>
         {children}
+        <MetaPixelConsent />
       </body>
     </html>
   );

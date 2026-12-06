@@ -84,6 +84,23 @@ export default function PrivacyPage() {
           </section>
 
           <section>
+            <h2>Advertising cookies and the Meta Pixel</h2>
+            <p>
+              If you accept advertising cookies, we use the Meta Pixel supplied by Meta
+              Platforms to measure visits to our website and successful waitlist signups,
+              understand the effectiveness of our advertising and help us improve future
+              campaigns. Meta may receive information such as the page visited, browser
+              and device information, IP address and identifiers stored by its cookies.
+              We do not send your waitlist email address to Meta through the Pixel.
+            </p>
+            <p>
+              The Meta Pixel does not load unless you accept advertising cookies. You can
+              reject them or change your choice at any time using “Cookie settings” in
+              the website footer.
+            </p>
+          </section>
+
+          <section>
             <h2>How long we keep it</h2>
             <p>
               We keep your subscriber information while you remain signed up. If you

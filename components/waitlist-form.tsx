@@ -2,6 +2,7 @@
 
 import { FormEvent, useRef, useState } from "react";
 import { Forminit } from "forminit";
+import { trackMetaLead } from "@/lib/meta-pixel";
 import styles from "@/app/landing.module.css";
 
 type SubmissionState = "idle" | "submitting" | "success" | "error";
@@ -33,6 +34,15 @@ export function WaitlistForm() {
     if (sendingRef.current) return;
 
     const form = event.currentTarget;
+    const emailInput = form.elements.namedItem("fi-sender-email") as HTMLInputElement | null;
+
+    if (!emailInput?.validity.valid) {
+      setState("error");
+      setMessage("Please enter a valid email address.");
+      emailInput?.focus();
+      return;
+    }
+
     const data = new FormData(form);
 
     sendingRef.current = true;
@@ -49,6 +59,7 @@ export function WaitlistForm() {
       }
 
       form.reset();
+      trackMetaLead();
       setState("success");
       setMessage("You’re on the Horizon list. Watch your inbox for what comes next.");
     } catch (error) {

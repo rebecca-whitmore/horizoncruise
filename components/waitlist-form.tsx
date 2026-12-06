@@ -1,47 +1,64 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
+import { Forminit } from "forminit";
 import styles from "@/app/landing.module.css";
 
 type SubmissionState = "idle" | "submitting" | "success" | "error";
 
+// Forminit form: inputs are named fi-{type}-{name}. Rules: https://forminit.com/setup.md
+const FORM_ID = "tdmnuzajtc2";
+const FIELD_ERRORS: Record<string, string> = {
+  "sender.email": "Please enter a valid email address.",
+};
+
+function errorText(error?: { error?: string; fieldName?: string; message?: string }): string {
+  const field = error?.fieldName ?? /['"]([^'"]+)['"]/.exec(error?.message ?? "")?.[1];
+  if (field && FIELD_ERRORS[field]) return FIELD_ERRORS[field];
+  if (error?.error === "TOO_MANY_REQUESTS") {
+    return "Please wait a few seconds and try again.";
+  }
+  return "We could not add you right now. Please try again shortly.";
+}
+
+const forminit = new Forminit();
+
 export function WaitlistForm() {
+  const sendingRef = useRef(false);
   const [state, setState] = useState<SubmissionState>("idle");
   const [message, setMessage] = useState("");
 
   async function submitWaitlist(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sendingRef.current) return;
+
     const form = event.currentTarget;
     const data = new FormData(form);
 
+    sendingRef.current = true;
     setState("submitting");
     setMessage("");
 
     try {
-      const response = await fetch("/api/waitlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: data.get("email"),
-          website: data.get("website"),
-          source: "landing-page",
-        }),
-      });
-      const result = (await response.json()) as { message?: string };
-
-      if (!response.ok) throw new Error(result.message || "We could not add you right now.");
+      const { data: result, error } = await forminit.submit(FORM_ID, data);
+      if (error || typeof result?.hashId !== "string") {
+        console.error("Forminit:", error ?? result);
+        setState("error");
+        setMessage(errorText(error));
+        return;
+      }
 
       form.reset();
       setState("success");
       setMessage("You’re on the Horizon list. Watch your inbox for what comes next.");
     } catch (error) {
+      console.error("Forminit:", error);
       setState("error");
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : "We could not add you right now. Please try again shortly.",
-      );
+      setMessage("We could not add you right now. Please try again shortly.");
+    } finally {
+      sendingRef.current = false;
+      setState((current) => (current === "submitting" ? "idle" : current));
     }
   }
 
@@ -52,7 +69,7 @@ export function WaitlistForm() {
         <div className={styles.inputRow}>
           <input
             id="waitlist-email"
-            name="email"
+            name="fi-sender-email"
             type="email"
             inputMode="email"
             autoComplete="email"
@@ -68,7 +85,7 @@ export function WaitlistForm() {
 
       <div className={styles.honeypot} aria-hidden="true">
         <label htmlFor="waitlist-website">Website</label>
-        <input id="waitlist-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <input id="waitlist-website" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <p className={styles.consent} id="waitlist-consent">

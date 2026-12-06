@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "forminit-setup": {
+      "commit": "d01f60d45c02557de8e6a874f35e0d4a4eec49e3",
+      "computedHash": "2c21d05169746cc041c0e3d24112fbafeda64b66122bb5b7e81db95a27237c93",
+      "skillPath": "skills/forminit-setup/SKILL.md",
+      "source": "forminit/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -184,6 +184,16 @@
   line-height: 1.5;
 }
 
+.consent a,
+.footer a {
+  color: inherit;
+  text-underline-offset: .22rem;
+  text-decoration-color: rgba(255,255,255,.42);
+}
+
+.consent a:hover,
+.footer a:hover { color: #fff; }
+
 .formStatus {
   min-height: 1.3em;
   margin: .65rem 0 0;
@@ -239,6 +249,12 @@
 
 .footer p { margin: 0; }
 
+.footerLinks {
+  display: flex;
+  gap: 1.4rem;
+  align-items: center;
+}
+
 .motionControl {
   position: fixed;
   z-index: 5;
@@ -260,6 +276,8 @@
 .motionControl:focus-visible,
 .brand:focus-visible,
 .contactLink:focus-visible,
+.footer a:focus-visible,
+.consent a:focus-visible,
 .waitlistForm input:focus-visible,
 .waitlistForm button:focus-visible {
   outline: 3px solid #e2c68d;
@@ -318,7 +336,8 @@
     border-bottom: 1px solid rgba(255,255,255,.2);
   }
   .reasons p:first-child { border-top: 1px solid rgba(255,255,255,.2); }
-  .footer { align-items: flex-start; flex-direction: column; gap: .55rem; }
+  .footer { align-items: flex-start; flex-direction: column; gap: .65rem; }
+  .footerLinks { align-items: flex-start; flex-direction: column; gap: .55rem; }
   .motionControl { position: absolute; bottom: 1rem; }
 }
 

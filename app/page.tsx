@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import heroFallback from "@/lib/images/alaska-cruise-ship.webp";
 import icon from "@/app/icon.png";
 import { LandingHeroMedia } from "@/components/landing-hero-media";
@@ -51,7 +52,10 @@ export default function Home() {
 
       <footer className={styles.footer}>
         <p>© {new Date().getFullYear()} Horizon Cruise</p>
-        <p>Explore the world by land and sea.</p>
+        <div className={styles.footerLinks}>
+          <Link href="/privacy">Privacy notice</Link>
+          <p>Explore the world by land and sea.</p>
+        </div>
       </footer>
     </main>
   );

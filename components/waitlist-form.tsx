@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 import styles from "@/app/landing.module.css";
 
 type SubmissionState = "idle" | "submitting" | "success" | "error";
@@ -72,7 +73,7 @@ export function WaitlistForm() {
 
       <p className={styles.consent} id="waitlist-consent">
         Inspiring cruise ideas, selected offers and Horizon Cruise news, sent by email.
-        Unsubscribe at any time.
+        Unsubscribe at any time. Read our <Link href="/privacy">privacy notice</Link>.
       </p>
       <p
         className={`${styles.formStatus} ${state === "error" ? styles.formError : ""}`}
